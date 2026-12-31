@@ -54,6 +54,7 @@ Test points: TP1 `VIN`, TP2 `SW`, TP3 `VOUT`, TP4 `FB`, TP5 `GND`.
 - [Design notes](Docs/design-notes.md): calculations, component choices and layout rules
 - [Test plan](Docs/test-plan.md): first power-up using a bench supply and multimeter
 - [Manufacturing](Docs/manufacturing.md): board settings, parts and checks
+- [Simulation](Simulation/README.md): LTspice files, and how they differ from the current board
 - [Changelog](Docs/changelog.md): what changed from the first version and why
 
 ## Repository structure
@@ -64,6 +65,7 @@ Test points: TP1 `VIN`, TP2 `SW`, TP3 `VOUT`, TP4 `FB`, TP5 `GND`.
 | `Design Files/production/` | Gerbers, BOM, placement file and netlist |
 | `Design Files/Buck Converter-backups/` | KiCad backups of earlier versions, for reference only. Do not manufacture from them |
 | `Docs/` | Design documentation and DRC reports |
+| `Simulation/` | LTspice schematic and results |
 | `Silkscreen/` | Logo image files |
 | `Plugins/` | KiCad plugins used, by their own authors |
 
