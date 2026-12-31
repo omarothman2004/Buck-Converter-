@@ -1,0 +1,160 @@
+
+(rules PCB freerouting.dsn
+  (snapAngle 
+    fortyfive_degree
+  )
+  (rule
+    (width 200.0)
+    (clearance 150.0)
+    (clearance 100.0 (type smd_to_turn_gap))
+    (clearance 37.6 (type smd))
+    (clearance 200.0 (type "PWR_OUT,Default"))
+    (clearance 200.0 (type DRIVE,Default))
+    (clearance 200.0 (type SENSE,Default))
+    (clearance 200.0 (type "PWR_IN,Default"))
+    (clearance 200.0 (type "SW_NODE,Default"))
+    (clearance 500.0 (type "board_edge"))
+    (clearance 250.0 (type "hole_edge"))
+  )
+  (padstack "Via[0-1]_600:300_um"
+    (shape
+      (circle F.Cu 600.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 600.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (padstack "Via[0-1]_800:400_um"
+    (shape
+      (circle F.Cu 800.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 800.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (via 
+    "Via[0-1]_600:300_um" "Via[0-1]_600:300_um" default
+  )
+  (via 
+    "Via[0-1]_800:400_um" "Via[0-1]_800:400_um" default
+  )
+  (via 
+    "Via[0-1]_600:300_um-PWR_OUT,Default" "Via[0-1]_600:300_um" "PWR_OUT,Default"
+  )
+  (via 
+    "Via[0-1]_800:400_um-PWR_OUT,Default" "Via[0-1]_800:400_um" "PWR_OUT,Default"
+  )
+  (via 
+    "Via[0-1]_600:300_um-DRIVE,Default" "Via[0-1]_600:300_um" DRIVE,Default
+  )
+  (via 
+    "Via[0-1]_800:400_um-DRIVE,Default" "Via[0-1]_800:400_um" DRIVE,Default
+  )
+  (via 
+    "Via[0-1]_600:300_um-SENSE,Default" "Via[0-1]_600:300_um" SENSE,Default
+  )
+  (via 
+    "Via[0-1]_800:400_um-SENSE,Default" "Via[0-1]_800:400_um" SENSE,Default
+  )
+  (via 
+    "Via[0-1]_600:300_um-PWR_IN,Default" "Via[0-1]_600:300_um" "PWR_IN,Default"
+  )
+  (via 
+    "Via[0-1]_800:400_um-PWR_IN,Default" "Via[0-1]_800:400_um" "PWR_IN,Default"
+  )
+  (via 
+    "Via[0-1]_600:300_um-SW_NODE,Default" "Via[0-1]_600:300_um" "SW_NODE,Default"
+  )
+  (via 
+    "Via[0-1]_800:400_um-SW_NODE,Default" "Via[0-1]_800:400_um" "SW_NODE,Default"
+  )
+  (viaRule
+    default "Via[0-1]_600:300_um"
+  )
+  (viaRule
+    default "Via[0-1]_600:300_um"
+  )
+  (viaRule
+    "PWR_OUT,Default" "Via[0-1]_800:400_um-PWR_OUT,Default"
+  )
+  (viaRule
+    DRIVE,Default "Via[0-1]_600:300_um-DRIVE,Default"
+  )
+  (viaRule
+    SENSE,Default "Via[0-1]_600:300_um-SENSE,Default"
+  )
+  (viaRule
+    "PWR_IN,Default" "Via[0-1]_800:400_um-PWR_IN,Default"
+  )
+  (viaRule
+    "SW_NODE,Default" "Via[0-1]_800:400_um-SW_NODE,Default"
+  )
+  (class default
+    "unconnected-(U1-PG-Pad15)"
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 200.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class "PWR_OUT,Default"
+    VOUT
+    (clearance_class "PWR_OUT,Default")
+    (via_rule "PWR_OUT,Default")
+    (rule
+      (width 1200.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class DRIVE,Default
+    BST INTVCC
+    (clearance_class DRIVE,Default)
+    (via_rule DRIVE,Default)
+    (rule
+      (width 300.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class SENSE,Default
+    FB EN RT SS
+    (clearance_class SENSE,Default)
+    (via_rule SENSE,Default)
+    (rule
+      (width 250.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class "PWR_IN,Default"
+    GND VIN
+    (clearance_class "PWR_IN,Default")
+    (via_rule "PWR_IN,Default")
+    (rule
+      (width 800.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class "SW_NODE,Default"
+    SW
+    (clearance_class "SW_NODE,Default")
+    (via_rule "SW_NODE,Default")
+    (rule
+      (width 1000.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+)
